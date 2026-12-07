@@ -634,3 +634,17 @@ footer {
 @media (max-width: 768px) {
   .lab-step { flex-direction: column; gap: 12px; }
 }
+
+/* CODE BLOCK (membership rules, PowerShell etc.) */
+.lab-code {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--accent);
+  padding: 14px 18px;
+  margin-top: 14px;
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+  color: var(--accent);
+  overflow-x: auto;
+  white-space: pre;
+}
