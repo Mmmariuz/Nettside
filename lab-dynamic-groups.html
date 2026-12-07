@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Dynamic Groups Lab — IT Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Mono:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div class="cursor" id="cursor"></div>
+  <div class="cursor-ring" id="cursorRing"></div>
+
+  <nav>
+    <a href="index.html" class="nav-logo">IT.Portfolio</a>
+    <ul class="nav-links">
+      <li><a href="index.html#about">About</a></li>
+      <li><a href="projects.html">Projects</a></li>
+      <li><a href="index.html#certificates">Certs</a></li>
+      <li><a href="index.html#goals">Goals</a></li>
+      <li><a href="labs.html" class="nav-active">Labs</a></li>
+      <li><a href="index.html#contact">Contact</a></li>
+    </ul>
+  </nav>
+
+  <section class="page-hero">
+    <div class="hero-grid-bg"></div>
+    <div class="page-hero-content">
+      <div class="section-label">Lab</div>
+      <h1>Dynamic <span>Groups</span></h1>
+      <p class="hero-sub">Automatic group membership in Microsoft Entra ID, based on user and device attributes.</p>
+    </div>
+  </section>
+
+  <section>
+    <article class="lab-article">
+
+      <a href="labs.html" class="lab-back">← Back to Labs</a>
+
+      <!-- INFO BOX -->
+      <div class="lab-info">
+        <div><span>Date</span>Dec 2026</div>
+        <div><span>Environment</span>Microsoft 365 Tenant</div>
+        <div><span>License</span>Entra ID P1</div>
+        <div><span>Difficulty</span>Beginner</div>
+      </div>
+
+      <!-- OVERVIEW -->
+      <h2>Overview</h2>
+      <p>Briefly describe what dynamic groups are and why you did this lab. For example: instead of adding users to groups by hand, a membership rule adds and removes them automatically when their attributes change.</p>
+
+      <!-- OBJECTIVES -->
+      <h2>Objectives</h2>
+      <ul>
+        <li>Create a dynamic user group based on an attribute (for example department)</li>
+        <li>Create a dynamic device group (for example for Intune)</li>
+        <li>Verify that membership updates automatically</li>
+      </ul>
+
+      <!-- STEP 1 -->
+      <div class="lab-step">
+        <div class="lab-step-number">01</div>
+        <div class="lab-step-body">
+          <h3>Prepare the user attributes</h3>
+          <p>Describe how you set attributes such as department or job title on your test users.</p>
+          <figure class="lab-figure">
+            <img src="images/dyn-01.png" alt="User attributes in Entra ID">
+            <figcaption>Caption: what does the screenshot show?</figcaption>
+          </figure>
+        </div>
+      </div>
+
+      <!-- STEP 2 -->
+      <div class="lab-step">
+        <div class="lab-step-number">02</div>
+        <div class="lab-step-body">
+          <h3>Create the dynamic group</h3>
+          <p>Describe how you created the group and chose "Dynamic User" as the membership type.</p>
+          <figure class="lab-figure">
+            <img src="images/dyn-02.png" alt="Creating a dynamic group">
+            <figcaption>Caption</figcaption>
+          </figure>
+        </div>
+      </div>
+
+      <!-- STEP 3 -->
+      <div class="lab-step">
+        <div class="lab-step-number">03</div>
+        <div class="lab-step-body">
+          <h3>Write the membership rule</h3>
+          <p>Explain the rule and why you wrote it this way. Example rule:</p>
+          <pre class="lab-code">(user.department -eq "Sales") and (user.accountEnabled -eq true)</pre>
+          <figure class="lab-figure">
+            <img src="images/dyn-03.png" alt="Membership rule editor">
+            <figcaption>Caption</figcaption>
+          </figure>
+        </div>
+      </div>
+
+      <!-- STEP 4 -->
+      <div class="lab-step">
+        <div class="lab-step-number">04</div>
+        <div class="lab-step-body">
+          <h3>Create a dynamic device group</h3>
+          <p>Describe the device rule. Example rule:</p>
+          <pre class="lab-code">(device.deviceOwnership -eq "Company") and (device.deviceOSType -eq "Windows")</pre>
+          <figure class="lab-figure">
+            <img src="images/dyn-04.png" alt="Dynamic device group">
+            <figcaption>Caption</figcaption>
+          </figure>
+        </div>
+      </div>
+
+      <!-- STEP 5 -->
+      <div class="lab-step">
+        <div class="lab-step-number">05</div>
+        <div class="lab-step-body">
+          <h3>Test and validate</h3>
+          <p>Change an attribute on a test user and show that the membership updates. Mention how long it took.</p>
+          <figure class="lab-figure">
+            <img src="images/dyn-05.png" alt="Membership after the change">
+            <figcaption>Caption</figcaption>
+          </figure>
+        </div>
+      </div>
+
+      <!-- Copy a "lab-step" block to add more steps, and change the number -->
+
+      <!-- RESULT -->
+      <h2>Result</h2>
+      <p>What worked in the end? Feel free to add a final screenshot.</p>
+      <figure class="lab-figure">
+        <img src="images/dyn-result.png" alt="Final result">
+        <figcaption>Caption</figcaption>
+      </figure>
+
+      <!-- LESSONS LEARNED -->
+      <h2>Lessons Learned</h2>
+      <div class="lab-note">
+        Write briefly about challenges you ran into, for example that membership updates are not instant, and what you would do differently.
+      </div>
+
+    </article>
+  </section>
+
+  <footer>
+    <span>© 2026 Marius · IT Technician</span>
+    <span style="color: var(--border)">Built with precision</span>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
