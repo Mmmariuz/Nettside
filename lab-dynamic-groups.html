@@ -65,14 +65,18 @@
         <div class="lab-step-number">01</div>
         <div class="lab-step-body">
           <h3>Prepare the user attributes</h3>
-          <p>Describe how you set attributes such as department or job title on your test users.</p>
+          <p>Group membership in Fjordtech is driven by user attributes, not manual assignment. 
+            The test user John Cool was created as a cloud-only member with Department = Sales. 
+            The department attribute is the single source of truth: it decides which dynamic groups the user lands in, and through those, which licenses and access the user receives. 
+            For users synced from on-premises AD, this attribute is set in AD and flows to Entra ID through Cloud Sync..</p>
           <figure class="lab-figure">
             <img src="bilder/dyn-01.png" alt="User attributes in Entra ID">
-            <figcaption>Caption: what does the screenshot show?</figcaption>
+            <figcaption>Test user John Cool created with Department set to "Sales" </figcaption>
           </figure>
           <figure class="lab-figure">
             <img src="bilder/dyn-01.1.png" alt="Secoond screenshot of User attributes in Entra ID">
-            <figcaption>Caption: what does the screenshot show?</figcaption>
+            <figcaption>John Cool was automatically added to Dyn-Sales and M365-LIC-Sales based on the department attribute. 
+            No manual group assignment was done </figcaption>
           </figure>
         </div>
       </div>
@@ -82,10 +86,14 @@
         <div class="lab-step-number">02</div>
         <div class="lab-step-body">
           <h3>Create the dynamic group</h3>
-          <p>Describe how you created the group and chose "Dynamic User" as the membership type.</p>
+          <p>Dyn-Sales is a security group with membership type Dynamic User. 
+            A security group was chosen over a Microsoft 365 group because it is used for access and license assignment, not collaboration. 
+            Role-assignable is disabled, since dynamic groups cannot be role-assignable and the group should never grant admin rights. 
+            Naming convention: the Dyn- prefix makes it clear to other admins that members are rule-based and should not be edited manually. 
+            Dynamic groups require Microsoft Entra ID P1.</p>
           <figure class="lab-figure">
             <img src="bilder/dyn-02.png" alt="Creating a dynamic group">
-            <figcaption>Caption</figcaption>
+            <figcaption>Dyn-Sales created as a security group with Dynamic User membership.</figcaption>
           </figure>
         </div>
       </div>
@@ -95,11 +103,14 @@
         <div class="lab-step-number">03</div>
         <div class="lab-step-body">
           <h3>Write the membership rule</h3>
-          <p>Explain the rule and why you wrote it this way. Example rule:</p>
+          <p>Rule: (user.department -eq "Sales") and (user.accountEnabled -eq true)
+The first condition targets everyone in the Sales department. The second condition makes sure disabled accounts are removed automatically. 
+            When a user is offboarded and the account is disabled, they lose Sales access without anyone having to remember to remove them.
+            -eq (exact match) was used instead of -contains to avoid unintended matches such as "Sales Support".</p>
           <pre class="lab-code">(user.department -eq "Sales") and (user.accountEnabled -eq true)</pre>
           <figure class="lab-figure">
             <img src="bilder/dyn-03.png" alt="Membership rule editor">
-            <figcaption>Caption</figcaption>
+            <figcaption>Membership rule combining department and account status, built in the rule builder.</figcaption>
           </figure>
         </div>
       </div>
@@ -109,11 +120,13 @@
         <div class="lab-step-number">04</div>
         <div class="lab-step-body">
           <h3>Create a dynamic device group</h3>
-          <p>Describe the device rule. Example rule:</p>
+          <p>Rule: (device.deviceOwnership -eq "Company") and (device.deviceOSType -eq "Windows")
+This group targets corporate-owned Windows devices only. 
+            It will be used to assign Intune compliance and configuration policies, so personal devices (BYOD) and other platforms are never affected by Windows-specific settings.</p>
           <pre class="lab-code">(device.deviceOwnership -eq "Company") and (device.deviceOSType -eq "Windows")</pre>
           <figure class="lab-figure">
             <img src="bilder/dyn-04.png" alt="Dynamic device group">
-            <figcaption>Caption</figcaption>
+            <figcaption>Device rule targeting corporate-owned Windows devices, used for Intune policy assignment.</figcaption>
           </figure>
         </div>
       </div>
@@ -123,14 +136,16 @@
         <div class="lab-step-number">05</div>
         <div class="lab-step-body">
           <h3>Test and validate</h3>
-          <p>Change an attribute on a test user and show that the membership updates. Mention how long it took (It took about 1-2 min from a cloud user to get the change).</p>
+          <p>To verify the rule, the Department attribute on John Cool was cleared. 
+            Within about 1–2 minutes, the user was removed from both Dyn-Sales and M365-LIC-Sales, while remaining in All Users and Dyn-All Employee. 
+            This confirms that membership is re-evaluated automatically when attributes change. Processing time can be longer in larger tenants..</p>
           <figure class="lab-figure">
             <img src="bilder/dyn-05.png" alt="Membership after the change">
-            <figcaption>Caption</figcaption>
+            <figcaption>Department attribute cleared on John Cool to trigger re-evaluation.</figcaption>
           </figure>
           <figure class="lab-figure">
             <img src="bilder/dyn-06.png" alt="Second screenshot of the membership after the change">
-            <figcaption>Caption</figcaption>
+            <figcaption>After ~1–2 minutes, John Cool was removed from Dyn-Sales and M365-LIC-Sales automatically.</figcaption>
           </figure>
         </div>
       </div>
@@ -139,10 +154,20 @@
 
       <!-- RESULT -->
       <h2>Result</h2>
-      <p>What worked in the end? Feel free to add a final screenshot.</p>
+      <p>Dynamic groups now handle membership for Fjordtech based on user and device attributes. 
+        A new Sales employee gets the correct groups and license as soon as the department is set, and loses them automatically when the account is disabled or changes department. 
+        No manual group management is needed. 
+        Test	                                  Expected	                                Result
+        User created with Department = Sales	  Added to Dyn-Sales and M365-LIC-Sales	    Passed
+        Department cleared	                    Removed from both groups	                Passed (~1–2 min)
+        Disabled account	                      Removed from Dyn-Sales	                  (test and fill in)
+        
+        -- Finding / risk: Because the license group depends on the department attribute, a typo or an empty department removes the user's license. 
+        In production this should be mitigated with a fixed list of department values (for example, a dropdown in the onboarding tool) and monitoring of license removals.
+      </p>
       <figure class="lab-figure">
         <img src="images/dyn-result.png" alt="Final result">
-        <figcaption>Caption</figcaption>
+        <figcaption>Validate Rules confirms John Cool matches the Dyn-Sales rule.</figcaption>
       </figure>
 
       <!-- LESSONS LEARNED -->
