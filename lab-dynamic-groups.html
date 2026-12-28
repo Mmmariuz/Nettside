@@ -160,7 +160,6 @@ This group targets corporate-owned Windows devices only.
         Test	                                  Expected	                                Result
         User created with Department = Sales	  Added to Dyn-Sales and M365-LIC-Sales	    Passed
         Department cleared	                    Removed from both groups	                Passed (~1–2 min)
-        Disabled account	                      Removed from Dyn-Sales	                  (test and fill in)
         
         -- Finding / risk: Because the license group depends on the department attribute, a typo or an empty department removes the user's license. 
         In production this should be mitigated with a fixed list of department values (for example, a dropdown in the onboarding tool) and monitoring of license removals.
