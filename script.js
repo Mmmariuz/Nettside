@@ -56,3 +56,39 @@ window.addEventListener('scroll', () => {
       : '';
   });
 });
+
+// ── Image Lightbox (click to enlarge lab images) ───────────────
+const lightbox = document.createElement('div');
+lightbox.className = 'lightbox';
+lightbox.innerHTML = `
+  <div class="lightbox-close">Close ✕</div>
+  <img src="" alt="">
+  <div class="lightbox-caption"></div>
+`;
+document.body.appendChild(lightbox);
+
+const lightboxImg = lightbox.querySelector('img');
+const lightboxCaption = lightbox.querySelector('.lightbox-caption');
+
+function openLightbox(img) {
+  lightboxImg.src = img.src;
+  lightboxImg.alt = img.alt;
+  const caption = img.closest('figure')?.querySelector('figcaption');
+  lightboxCaption.textContent = caption ? caption.textContent : '';
+  lightbox.classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+
+function closeLightbox() {
+  lightbox.classList.remove('open');
+  document.body.style.overflow = '';
+}
+
+document.querySelectorAll('.lab-figure img').forEach(img => {
+  img.addEventListener('click', () => openLightbox(img));
+});
+
+lightbox.addEventListener('click', closeLightbox);
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape') closeLightbox();
+});
