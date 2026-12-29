@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Conditional Access Lab — IT Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Mono:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div class="cursor" id="cursor"></div>
+  <div class="cursor-ring" id="cursorRing"></div>
+
+  <nav>
+    <a href="index.html" class="nav-logo">IT.Portfolio</a>
+    <ul class="nav-links">
+      <li><a href="index.html#about">About</a></li>
+      <li><a href="projects.html">Projects</a></li>
+      <li><a href="index.html#certificates">Certs</a></li>
+      <li><a href="index.html#goals">Goals</a></li>
+      <li><a href="labs.html" class="nav-active">Labs</a></li>
+      <li><a href="index.html#contact">Contact</a></li>
+    </ul>
+  </nav>
+
+  <section class="page-hero">
+    <div class="hero-grid-bg"></div>
+    <div class="page-hero-content">
+      <div class="section-label">Lab</div>
+      <h1>Conditional <span>Access</span></h1>
+      <p class="hero-sub">Enforcing MFA and access controls in Microsoft Entra ID with Conditional Access policies.</p>
+    </div>
+  </section>
+
+  <section>
+    <article class="lab-article">
+
+      <a href="labs.html" class="lab-back">← Back to Labs</a>
+
+      <!-- INFO BOX -->
+      <div class="lab-info">
+        <div><span>Date</span>Dec 2026</div>
+        <div><span>Environment</span>Microsoft 365 Tenant</div>
+        <div><span>License</span>Entra ID P1</div>
+        <div><span>Difficulty</span>Intermediate</div>
+      </div>
+
+      <!-- OVERVIEW -->
+      <h2>Overview</h2>
+      <p>Briefly describe what Conditional Access is and why you did this lab. For example: Conditional Access works as an if-then engine. If a user signs in from a certain location, device or app, then require MFA, require a compliant device, or block access.</p>
+
+      <!-- OBJECTIVES -->
+      <h2>Objectives</h2>
+      <ul>
+        <li>Create a policy that requires MFA for all users</li>
+        <li>Exclude an emergency access (break-glass) account</li>
+        <li>Test the policy in report-only mode before enforcing it</li>
+        <li>Verify the result in the sign-in logs</li>
+      </ul>
+
+      <!-- PREREQUISITES -->
+      <h2>Prerequisites</h2>
+      <ul>
+        <li>Entra ID P1 license (or a license that includes it)</li>
+        <li>Security defaults disabled (they cannot be used together with Conditional Access)</li>
+        <li>An emergency access account that is excluded from the policies</li>
+        <li>At least one test user</li>
+      </ul>
+
+      <!-- STEP 1 -->
+      <div class="lab-step">
+        <div class="lab-step-number">01</div>
+        <div class="lab-step-body">
+          <h3>Prepare the tenant</h3>
+          <p>Describe how you disabled security defaults and created the emergency access account and test user.</p>
+          <figure class="lab-figure">
+            <img src="bilder/ca-01.png" alt="Tenant preparation">
+            <figcaption>Caption: what does the screenshot show?</figcaption>
+          </figure>
+        </div>
+      </div>
+
+      <!-- STEP 2 -->
+      <div class="lab-step">
+        <div class="lab-step-number">02</div>
+        <div class="lab-step-body">
+          <h3>Create the policy</h3>
+          <p>Describe how you opened Entra ID → Protection → Conditional Access and created a new policy.</p>
+          <div class="lab-table-wrap">
+            <table class="lab-table">
+              <tr><th>Setting</th><th>Value</th></tr>
+              <tr><td>Name</td><td>CA001 - Require MFA for all users</td></tr>
+              <tr><td>Users</td><td>Include: All users. Exclude: emergency access account</td></tr>
+              <tr><td>Target resources</td><td>All cloud apps</td></tr>
+              <tr><td>Grant</td><td>Require multifactor authentication</td></tr>
+              <tr><td>Enable policy</td><td>Report-only</td></tr>
+            </table>
+          </div>
+          <figure class="lab-figure">
+            <img src="bilder/ca-02.png" alt="Creating the policy">
+            <figcaption>Caption</figcaption>
+          </figure>
+        </div>
+      </div>
+
+      <!-- STEP 3 -->
+      <div class="lab-step">
+        <div class="lab-step-number">03</div>
+        <div class="lab-step-body">
+          <h3>Test in report-only mode</h3>
+          <p>Sign in with the test user and explain how you used the sign-in logs and the "What If" tool to see what the policy would have done.</p>
+          <figure class="lab-figure">
+            <img src="bilder/ca-03.png" alt="Report-only result in sign-in logs">
+            <figcaption>Caption</figcaption>
+          </figure>
+        </div>
+      </div>
+
+      <!-- STEP 4 -->
+      <div class="lab-step">
+        <div class="lab-step-number">04</div>
+        <div class="lab-step-body">
+          <h3>Enforce the policy</h3>
+          <p>Describe how you switched the policy from Report-only to On, and what the test user experienced at sign-in.</p>
+          <figure class="lab-figure">
+            <img src="bilder/ca-04.png" alt="MFA prompt for the test user">
+            <figcaption>Caption</figcaption>
+          </figure>
+        </div>
+      </div>
+
+      <!-- STEP 5 -->
+      <div class="lab-step">
+        <div class="lab-step-number">05</div>
+        <div class="lab-step-body">
+          <h3>Verify in the sign-in logs</h3>
+          <p>Show the Conditional Access tab on a sign-in event and confirm that the policy was applied as expected.</p>
+          <figure class="lab-figure">
+            <img src="bilder/ca-05.png" alt="Sign-in log with Conditional Access result">
+            <figcaption>Caption</figcaption>
+          </figure>
+        </div>
+      </div>
+
+      <!-- Copy a "lab-step" block to add more steps, and change the number -->
+
+      <!-- RESULT -->
+      <h2>Result</h2>
+      <p>What worked in the end? Feel free to add a final screenshot.</p>
+      <figure class="lab-figure">
+        <img src="bilder/ca-result.png" alt="Final result">
+        <figcaption>Caption</figcaption>
+      </figure>
+
+      <!-- LESSONS LEARNED -->
+      <h2>Lessons Learned</h2>
+      <div class="lab-note">
+        Write briefly about challenges you ran into and what you would do differently. For example why report-only mode and a break-glass account matter before you enforce a policy for all users.
+      </div>
+
+    </article>
+  </section>
+
+  <footer>
+    <span>© 2026 Marius · IT Technician</span>
+    <span style="color: var(--border)">Built with precision</span>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
