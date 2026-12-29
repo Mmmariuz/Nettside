@@ -648,3 +648,30 @@ footer {
   overflow-x: auto;
   white-space: pre;
 }
+
+/* LAB TABLE (policy settings) */
+.lab-table-wrap {
+  margin-top: 16px;
+  overflow-x: auto;
+}
+.lab-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.85rem;
+}
+.lab-table th,
+.lab-table td {
+  text-align: left;
+  padding: 12px 16px;
+  border: 1px solid var(--border);
+}
+.lab-table th {
+  background: var(--surface);
+  color: var(--accent);
+  font-size: 0.68rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  font-weight: 400;
+}
+.lab-table td { color: var(--muted); }
+.lab-table td:first-child { color: var(--text); white-space: nowrap; }
