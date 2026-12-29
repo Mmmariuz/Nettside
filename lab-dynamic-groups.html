@@ -108,7 +108,7 @@ The first condition targets everyone in the Sales department. The second conditi
             When a user is offboarded and the account is disabled, they lose Sales access without anyone having to remember to remove them.
             -eq (exact match) was used instead of -contains to avoid unintended matches such as "Sales Support".</p>
           <pre class="lab-code">(user.department -eq "Sales") and (user.accountEnabled -eq true)</pre>
-          <figure class="lab-figure lab-figure--small">
+          <figure class="lab-figure lab-figure--medium">
             <img src="bilder/dyn-03.png" alt="Membership rule editor">
             <figcaption>Membership rule combining department and account status, built in the rule builder.</figcaption>
           </figure>
@@ -124,7 +124,7 @@ The first condition targets everyone in the Sales department. The second conditi
 This group targets corporate-owned Windows devices only. 
             It will be used to assign Intune compliance and configuration policies, so personal devices (BYOD) and other platforms are never affected by Windows-specific settings.</p>
           <pre class="lab-code">(device.deviceOwnership -eq "Company") and (device.deviceOSType -eq "Windows")</pre>
-          <figure class="lab-figure lab-figure--small">
+          <figure class="lab-figure lab-figure--medium">
             <img src="bilder/dyn-04.png" alt="Dynamic device group">
             <figcaption>Device rule targeting corporate-owned Windows devices, used for Intune policy assignment.</figcaption>
           </figure>
@@ -164,7 +164,7 @@ This group targets corporate-owned Windows devices only.
         -- Finding / risk: Because the license group depends on the department attribute, a typo or an empty department removes the user's license. 
         In production this should be mitigated with a fixed list of department values (for example, a dropdown in the onboarding tool) and monitoring of license removals.
       </p>
-      <figure class="lab-figure lab-figure--small">
+      <figure class="lab-figure lab-figure--medium">
         <img src="bilder/dyn-result 1.png" alt="Final result">
         <figcaption>Validate Rules confirms John Cool matches the Dyn-Sales rule.</figcaption>
       </figure>
