@@ -49,8 +49,9 @@
       </div>
 
       <!-- OVERVIEW -->
-      <h2>Overview</h2>
-      <p>Briefly describe what Conditional Access is and why you did this lab. For example: Conditional Access works as an if-then engine. If a user signs in from a certain location, device or app, then require MFA, require a compliant device, or block access.</p>
+    <h2>Overview</h2>
+<p>Conditional Access is the tool Microsoft Entra ID uses to decide who gets access to what, and under which conditions. I think of it as an if-then engine: if a user signs in from a certain location, device or app, then the policy can require MFA, require a compliant device, or block access completely.</p>
+<p>I did this lab to learn how to enforce MFA for all users without locking myself out. I created a policy, excluded an emergency access account, tested it in report-only mode, and then checked the sign-in logs to see what the policy would have done before I turned it on. This is something I expect to work with a lot as an IT technician, since almost every company uses Conditional Access to protect its Microsoft 365 environment.</p>
 
       <!-- OBJECTIVES -->
       <h2>Objectives</h2>
@@ -75,10 +76,10 @@
         <div class="lab-step-number">01</div>
         <div class="lab-step-body">
           <h3>Prepare the tenant</h3>
-          <p>Describe how you disabled security defaults and created the emergency access account and test user.</p>
+          <p>I started by checking that security defaults were disabled in Entra ID, since they cannot be used together with Conditional Access. I then created an emergency access account that I would exclude from the policy, and a regular test user for testing.</p>
           <figure class="lab-figure lab-figure--medium">
             <img src="bilder/ca-01.png" alt="Tenant preparation">
-            <figcaption>Caption: what does the screenshot show?</figcaption>
+            <figcaption>Security defaults are disabled, so Conditional Access policies can be used.</figcaption>
           </figure>
         </div>
       </div>
@@ -88,7 +89,7 @@
         <div class="lab-step-number">02</div>
         <div class="lab-step-body">
           <h3>Create the policy</h3>
-          <p>Describe how you opened Entra ID → Protection → Conditional Access and created a new policy.</p>
+          <p>In Entra ID I went to Protection → Conditional Access and created a new policy called "MFA for alle brukere". I assigned it to all users, excluded the emergency access account, targeted all cloud apps, and set the grant control to require multifactor authentication. I set the policy to report-only so I could test it safely first.</p>
           <div class="lab-table-wrap">
             <table class="lab-table">
               <tr><th>Setting</th><th>Value</th></tr>
@@ -101,7 +102,7 @@
           </div>
           <figure class="lab-figure lab-figure--small">
             <img src="bilder/ca-02.png" alt="Creating the policy" style="max-width: 500px; margin: 0 auto;">
-            <figcaption>Caption</figcaption>
+            <figcaption>The policy targets all users, excludes the emergency access account, and requires MFA. It is set to report-only.</figcaption>
           </figure>
         </div>
       </div>
@@ -111,10 +112,10 @@
         <div class="lab-step-number">03</div>
         <div class="lab-step-body">
           <h3>Test in report-only mode</h3>
-          <p>Sign in with the test user and explain how you used the sign-in logs and the "What If" tool to see what the policy would have done.</p>
+          <p>I signed in with the test user and then opened the sign-in logs to see what the policy would have done. On the Report-only tab, the policy showed "User action required", which means it would have required MFA but did not block or change anything. The other existing policies in the tenant were also set to report-only so they would not interfere with the test.</p>
           <figure class="lab-figure lab-figure--medium">
             <img src="bilder/ca-03.png" alt="Report-only result in sign-in logs">
-            <figcaption>Caption</figcaption>
+           <figcaption>Report-only tab: "MFA for alle brukere" would have required MFA (User action required), while the other policies did not apply.</figcaption>
           </figure>
         </div>
       </div>
@@ -124,10 +125,10 @@
         <div class="lab-step-number">04</div>
         <div class="lab-step-body">
           <h3>Enforce the policy</h3>
-          <p>Describe how you switched the policy from Report-only to On, and what the test user experienced at sign-in.</p>
+          <p>When the report-only result looked correct, I switched the policy from Report-only to On. The next time the test user signed in, they were asked to register and complete multifactor authentication before getting access.</p>
           <figure class="lab-figure lab-figure--small">
             <img src="bilder/ca-04.png" alt="MFA prompt for the test user">
-            <figcaption>Caption</figcaption>
+            <figcaption>With the policy turned on, the test user is prompted to set up MFA at sign-in.</figcaption>
           </figure>
           
           <figure class="lab-figure lab-figure--small">
@@ -148,10 +149,10 @@
         <div class="lab-step-number">05</div>
         <div class="lab-step-body">
           <h3>Verify in the sign-in logs</h3>
-          <p>Show the Conditional Access tab on a sign-in event and confirm that the policy was applied as expected.</p>
+          <p>After the policy was enforced, I checked the sign-in logs again. The Conditional Access tab on the sign-in event shows that the policy was applied to the test user, confirming that it works as intended. The emergency access account, which is excluded, showed "Not applied", as expected.</p>
           <figure class="lab-figure lab-figure--medium">
             <img src="bilder/ca-05.png" alt="Sign-in log with Conditional Access result">
-            <figcaption>Caption</figcaption>
+            <figcaption>The Conditional Access tab confirms that the policy was applied to the test user's sign-in.</figcaption>
           </figure>
         </div>
       </div>
@@ -160,17 +161,17 @@
 
       <!-- RESULT -->
       <h2>Result</h2>
-      <p>What worked in the end? Feel free to add a final screenshot.</p>
+      <p>The policy works as intended. The test user must now complete MFA to sign in, and the sign-in logs show a successful sign-in with Conditional Access applied. Testing in report-only mode first let me confirm the behavior before enforcing it for everyone.</p>
       <figure class="lab-figure lab-figure--medium">
         <img src="bilder/ca-result.png" alt="Final result">
-        <figcaption>Caption</figcaption>
+        <figcaption>Sign-in events for the test user: Status is Success and Conditional Access is Success, confirming that the policy was applied.</figcaption>
       </figure>
 
       <!-- LESSONS LEARNED -->
       <h2>Lessons Learned</h2>
-      <div class="lab-note">
-        Write briefly about challenges you ran into and what you would do differently. For example why report-only mode and a break-glass account matter before you enforce a policy for all users.
-      </div>
+     <div class="lab-note">
+  During testing, the test user was unexpectedly asked to register MFA while my policy was still in report-only mode. This showed me that other policies in the tenant were already enforcing MFA, so I set them all to report-only to isolate my test. I learned the importance of checking existing policies first, testing in report-only mode before enforcing, and always excluding an emergency access account so I cannot lock myself out of the tenant.
+</div>
 
     </article>
   </section>
